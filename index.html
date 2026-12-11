@@ -107,6 +107,20 @@ small,.muted{color:#a9b9af}
 
 <script>
 let steps=0,points=0;
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+
+  const user = tg.initDataUnsafe?.user;
+
+  if (user) {
+    document.querySelector('#home h2').textContent =
+      'مرحباً ' + user.first_name + ' 👋';
+  }
+}
+</head>
 function show(id){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
@@ -122,6 +136,6 @@ alert('اخترت '+plan+' — الاشتراك تجريبي وغير متاح �
 function demo(type){
 alert(type+' تجريبي فقط. لم يتم إرسال أو استقبال أي أموال.');
 }
-</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </body>
 </html>
