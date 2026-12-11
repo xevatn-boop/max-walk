@@ -1,88 +1,127 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAX WALK</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#10251d;color:white;
- font-family:Arial,sans-serif;padding:22px;
-}
-.app{max-width:450px;margin:auto}
-.header{text-align:center;padding:22px}
-.logo{font-size:48px}
-h1{color:#65e69a;font-size:32px}
-.card{
- background:#1b382c;border-radius:20px;
- padding:22px;margin:15px 0;
-}
-.number{font-size:42px;font-weight:bold;color:#70efa3}
-.muted{color:#b4c9bc}
-button{
- width:100%;padding:16px;border:0;
- border-radius:14px;background:#55dc8a;
- color:#10251d;font-size:17px;font-weight:bold;
- margin-top:12px;
-}
-.stats{display:flex;gap:12px}
-.stats .card{flex:1;text-align:center}
+body{margin:0;background:#0b1210;color:white;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:#14241d}
+.logo{font-size:30px;font-weight:bold;color:#39e58b}
+.sub{color:#a9b9af;font-size:13px}
+nav{display:flex;justify-content:space-around;background:#17251e;padding:14px 3px;position:sticky;top:0}
+nav button{background:none;color:white;border:0;font-size:13px}
+main{padding:16px;max-width:520px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.card{background:#17251e;border:1px solid #294434;border-radius:17px;padding:18px;margin:13px 0}
+h2{color:#39e58b}
+.big{font-size:36px;font-weight:bold;margin:10px 0}
+button.action{width:100%;padding:14px;border:0;border-radius:12px;background:#39e58b;color:#092014;font-weight:bold;font-size:16px;margin-top:10px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #45614e;background:#0d1913;color:white;margin:8px 0}
+small,.muted{color:#a9b9af}
+.plan{border:1px solid #39e58b}
 </style>
 </head>
 <body>
-<div class="app">
- <div class="header">
-  <div class="logo">🚶‍♂️</div>
-  <h1>MAX WALK</h1>
-  <p class="muted">WALK • EARN • REPEAT</p>
- </div>
+<header>
+<div class="logo">MAX WALK 🚶</div>
+<div class="sub">WALK • EARN • REWARDS</div>
+</header>
 
- <div class="card">
-  <p class="muted">خطواتك اليوم</p>
-  <div class="number" id="steps">0</div>
-  <p class="muted">خطوة</p>
- </div>
+<nav>
+<button onclick="show('home')">الرئيسية</button>
+<button onclick="show('plans')">الاشتراكات</button>
+<button onclick="show('deposit')">الشحن</button>
+<button onclick="show('withdraw')">السحب</button>
+</nav>
 
- <div class="stats">
-  <div class="card">
-   <p class="muted">نقاطك</p>
-   <div class="number" id="points">0</div>
-  </div>
-  <div class="card">
-   <p class="muted">رصيد USDT</p>
-   <div class="number">0</div>
-  </div>
- </div>
-
- <div class="card">
-  <h3>🎁 المكافآت</h3>
-  <p class="muted">اجمع نقاط MAX واكتشف المكافآت مستقبلاً.</p>
-  <button onclick="demo()">تجربة +100 خطوة</button>
-  <p class="muted" style="font-size:12px">
-   وضع تجريبي فقط: هذه ليست خطوات حقيقية ولا أرباحاً.
-  </p>
- </div>
+<main>
+<section id="home" class="page active">
+<div class="card">
+<h2>مرحباً بك في MAX WALK</h2>
+<p class="muted">امشِ واجمع النقاط وشارك في التحديات.</p>
 </div>
+<div class="card">
+<div>خطواتك التجريبية</div>
+<div class="big" id="steps">0</div>
+<div>نقاطك</div>
+<div class="big" id="points">0</div>
+<button class="action" onclick="addSteps()">تجربة +100 خطوة</button>
+<small>عداد تجريبي فقط، لا يحسب المشي الحقيقي.</small>
+</div>
+<div class="card">
+<h3>رصيد المكافآت</h3>
+<div class="big">0.00 USDT</div>
+<small>لا توجد مكافآت مالية مفعّلة حالياً.</small>
+</div>
+</section>
+
+<section id="plans" class="page">
+<h2>الاشتراكات الشهرية</h2>
+<div class="card">
+<h3>SILVER</h3>
+<div class="big">20 USDT</div>
+<p>عضوية Silver</p>
+<button class="action" onclick="choose('SILVER')">اختيار Silver</button>
+</div>
+<div class="card plan">
+<h3>GOLD ⭐</h3>
+<div class="big">50 USDT</div>
+<p>عضوية Gold</p>
+<button class="action" onclick="choose('GOLD')">اختيار Gold</button>
+</div>
+<div class="card">
+<h3>VIP 👑</h3>
+<div class="big">150 USDT</div>
+<p>عضوية VIP</p>
+<button class="action" onclick="choose('VIP')">اختيار VIP</button>
+</div>
+<p class="muted">الأسعار للعرض التجريبي فقط. الاشتراكات والدفع الحقيقي غير مفعّلين.</p>
+</section>
+
+<section id="deposit" class="page">
+<h2>شحن USDT</h2>
+<div class="card">
+<p>الشبكة: TRON (TRC20)</p>
+<p>حالة الدفع: <b>تجريبي — غير مفعّل</b></p>
+<input id="amount" type="number" placeholder="المبلغ USDT">
+<input id="txid" placeholder="رقم المعاملة TXID">
+<button class="action" onclick="demo('طلب الشحن')">تجربة إرسال طلب الشحن</button>
+<p id="depositMsg" class="muted"></p>
+</div>
+</section>
+
+<section id="withdraw" class="page">
+<h2>سحب المكافآت</h2>
+<div class="card">
+<p>شبكة السحب: USDT TRC20</p>
+<input placeholder="عنوان محفظتك يبدأ بحرف T">
+<input type="number" placeholder="مبلغ السحب">
+<button class="action" onclick="demo('طلب السحب')">تجربة طلب السحب</button>
+<p id="withdrawMsg" class="muted"></p>
+</div>
+</section>
+</main>
 
 <script>
-const tg = window.Telegram?.WebApp;
-if(tg){
- tg.ready();
- tg.expand();
+let steps=0,points=0;
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
 }
-let steps=0;
-let points=0;
-
-function demo(){
- steps+=100;
- points+=1;
- document.getElementById("steps").textContent=steps;
- document.getElementById("points").textContent=points;
+function addSteps(){
+steps+=100;points+=1;
+document.getElementById('steps').textContent=steps;
+document.getElementById('points').textContent=points;
+}
+function choose(plan){
+alert('اخترت '+plan+' — الاشتراك تجريبي وغير متاح للدفع حالياً.');
+}
+function demo(type){
+alert(type+' تجريبي فقط. لم يتم إرسال أو استقبال أي أموال.');
 }
 </script>
 </body>
 </html>
-
